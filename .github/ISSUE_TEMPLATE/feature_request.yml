@@ -1,0 +1,13 @@
+name: Feature
+description: Demander une fonctionnalité
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: value
+    attributes: { label: Valeur métier / use case }
+  - type: textarea
+    id: scope
+    attributes: { label: Portée & critères d'acceptation }
+  - type: textarea
+    id: tech-notes
+    attributes: { label: Notes techniques (ADR à prévoir ?) }

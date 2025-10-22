@@ -1,0 +1,13 @@
+name: Bug
+description: Signaler un dysfonctionnement
+labels: ["bug"]
+body:
+  - type: textarea
+    id: expected
+    attributes: { label: Comportement attendu }
+  - type: textarea
+    id: actual
+    attributes: { label: Comportement observé / logs / stacktrace }
+  - type: input
+    id: env
+    attributes: { label: Version / env / commit }

@@ -1,0 +1,46 @@
+name: .NET CI
+
+on:
+  push:
+    branches: [ "develop", "feature/**", "release/**" ]
+  pull_request:
+    branches: [ "develop", "main" ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build (Release)
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Test + Coverage
+        run: |
+          dotnet test --configuration Release --no-build \
+            /p:CollectCoverage=true \
+            /p:CoverletOutput=TestResults/coverage/ \
+            /p:CoverletOutputFormat=lcov
+      - name: Publish coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: "**/TestResults/coverage/*.info"
+
+      # (Option) Sonar — activer si variables disponibles
+      # - name: SonarQube Scan
+      #   if: ${{ env.SONAR_TOKEN != '' }}
+      #   uses: SonarSource/sonarqube-scan-action@v2
+      #   env:
+      #     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      #     SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+      - name: Analyzers
+        run: dotnet format --verify-no-changes || true
